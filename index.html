@@ -29,12 +29,14 @@
             --shadow: 0 10px 30px -15px rgba(0, 82, 204, 0.3); /* Sombra azulada sutil */
         }
 
+        /* REEMPLAZA TU REGLA 'body' ACTUAL POR ESTA */
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-light);
             color: var(--text-dark);
             min-height: 100vh;
             overflow-x: hidden;
+            padding-top: 120px; /* <-- VALOR AJUSTADO: Espacio para el nuevo header */
         }
 
         .container {
@@ -93,7 +95,7 @@
             background: var(--bg-white);
             border-radius: 20px;
             padding: 2rem;
-            margin: -3rem auto 4rem;
+            margin: 0 auto 2rem; /* <-- CAMBIAMOS ESTO: Eliminamos el margen negativo */
             position: relative;
             box-shadow: var(--shadow);
             max-width: 800px;
@@ -112,7 +114,7 @@
         }
 
         .progress-bar {
-            height: 12px;
+            height: 10px; /* <-- CAMBIADO: 20% más delgada */
             background: var(--border-gray);
             border-radius: 10px;
             overflow: hidden;
@@ -414,18 +416,149 @@
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--border-gray); border-radius: 10px; }
         ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 10px; }
+        
+        /* === ESTILOS PARA EL HEADER FIJO Y VIDEO === */
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--dark-blue);
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 999;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+        
+        .sticky-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .header-text {
+            text-align: left;
+        }
+        
+        .header-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-light);
+        }
+        
+        .header-text p {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0; /* Evita que los botones se encojan */
+        }
+        
+        .btn-guide {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            white-space: nowrap; /* Evita que el texto del botón se parta */
+        }
+        
+        .btn-guide.full {
+            background-color: var(--success);
+            color: var(--text-light);
+        }
+        
+        .btn-guide.full:hover {
+            background-color: #157347; /* Un verde más oscuro */
+            transform: translateY(-2px);
+        }
+        
+        .btn-guide.quick {
+            background-color: transparent;
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+        
+        .btn-guide.quick:hover {
+            background-color: var(--text-light);
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* --- Estilos para el video en la página --- */
+/* --- Estilos para el video en la página (AJUSTADO) --- */
+        .main-video-container {
+            max-width: 640px; /* <-- CAMBIADO: 20% más pequeño */
+            margin: 1.5rem auto 2rem; 
+            box-shadow: var(--shadow);
+            border-radius: 20px;
+            overflow: hidden; 
+            border: 1px solid var(--border-gray);
+        }    
+        .main-video-container iframe {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            display: block; /* Elimina espacio extra debajo del iframe */
+        }
+        
+        
+        /* === AJUSTES PARA MÓVILES Y TABLETS === */
+        @media (max-width: 768px) {
+            body {
+                /* Aumentamos el padding para la vista vertical del menú */
+                padding-top: 180px; 
+            }
+            .sticky-header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                margin-bottom: 1rem;
+            }
+            .header-buttons {
+               justify-content: center;
+            }
+            .btn-guide {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
     </style>
 </head>
 <body>
-    <div class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Plan de Lanzamiento Rápido</h1>
-                <p class="hero-subtitle">Tus Primeras 48 Horas al Éxito con Rena Ware</p>
+    <header class="sticky-header">
+        <div class="sticky-header-content">
+            <div class="header-text">
+                <h2>Plan de Lanzamiento Rápido</h2>
+                <p>Tus Primeras 48 Horas al Éxito con Rena Ware</p>
+            </div>
+            <div class="header-buttons">
+                <a href="http://nelsonportugal.com/wp-content/uploads/2025/09/Guia-Completa-de-Arranque-Exitoso-con-Rena-Ware.pdf" class="btn-guide full" target="_blank">Descargar guía completa</a>
+                <a href="http://nelsonportugal.com/wp-content/uploads/2025/09/Guia-Rapida-Inicia-con-Exito-tu-Negocio-de-Rena-Ware.pdf" class="btn-guide quick" target="_blank">Descargar guía rápida</a>
             </div>
         </div>
+    </header>
+        <div class="main-video-container">
+        <iframe src="https://player.vimeo.com/video/1117571924?title=0&byline=0&portrait=0" title="Video de Lanzamiento Rápido" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        
     </div>
-
+</div>
     <div class="container">
         <div class="progress-container">
             <div class="progress-header">
@@ -854,4 +987,3 @@
     </script>
 </body>
 </html>
-
